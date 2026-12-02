@@ -18,7 +18,7 @@ public class Day_01 {
         String sol2_test = "";
 
         boolean tests = true;
-        boolean prod = false;
+        boolean prod = true;
         boolean part1 = true;
         boolean part2 = false;
 
@@ -57,7 +57,7 @@ public class Day_01 {
             ep.p("Solution *");
              if(tests){
                 ep.p("Tests: " + sol1_test);
-                if(Integer.valueOf(sol1_test) == 186276){ep.p("| OK: True");}else{ep.p(" | OK: False");}
+                if(Long.parseLong(sol1_test) == 186276L){ep.p("| OK: True");}else{ep.p(" | OK: False");}
              }
             
             if(prod){
@@ -69,7 +69,7 @@ public class Day_01 {
             ep.p("Solution **");
              if(tests){
                 ep.np("Tests: " + sol2_test);
-                if(Integer.valueOf(sol2_test) == 6){ep.p("| OK: True");}else{ep.p(" | OK: False");}
+                if(Long.parseLong(sol2_test) == 6L){ep.p("| OK: True");}else{ep.p(" | OK: False");}
              }
             if(prod){
                 ep.p("Answer: " + sol2);

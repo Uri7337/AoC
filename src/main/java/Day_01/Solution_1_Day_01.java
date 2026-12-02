@@ -7,13 +7,9 @@ import shared.ReadFile;
 
 public class Solution_1_Day_01 {
 	EasyPrint ep = new EasyPrint();
-	
-	ArrayList<String> ids;
 
-	ArrayList<Integer> indexes = new ArrayList<>();
-
-	int count(){
-		int res = 1;
+	long count(ArrayList<Integer> indexes){
+		long res = 1;
 		for (int index : indexes) {
 			res *= index;
 			ep.p(index);
@@ -21,11 +17,15 @@ public class Solution_1_Day_01 {
 		return res;
 	}
 
-	void saveIndex(int x){
+	void saveIndex(int x, ArrayList<Integer> indexes){
 		indexes.add(x);
 	}
 
 	public Object getSolution(String filepath) {
+
+		ArrayList<String> ids;
+
+		ArrayList<Integer> indexes = new ArrayList<>();
 		
 		ReadFile rf = new ReadFile();
 		ids = new ArrayList<String>();
@@ -51,12 +51,12 @@ public class Solution_1_Day_01 {
 					max = indexArray[i];
 				}
 			}
-			saveIndex(indexMax);
+			saveIndex(indexMax, indexes);
 			indexArray[indexMax] = -1;
 		}
 		
 
-        return count();
+        return count(indexes);
     }
 
 	
