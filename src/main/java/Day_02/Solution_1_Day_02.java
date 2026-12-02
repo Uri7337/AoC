@@ -24,25 +24,29 @@ public class Solution_1_Day_02 {
 			colors.put('g', 4); //green
 			colors.put('b', 5); //blue
 			colors.put('v', 6); //violet
-
+			
 			this.currentPosition=currentPosition;
 			this.currentPositionValue=colors.get(currentPosition);
 
 		}
 
 		void move(char nextPosition){
+			
 			int nextPositionValue = colors.get(nextPosition);
 			
 			if(currentPositionValue == nextPositionValue){
-				count(colors.size()+1);
+				count(colors.size());
 			}else{
 				if(currentPositionValue<nextPositionValue){
 					count((nextPositionValue-currentPositionValue));
 				}else{
-					count((currentPositionValue-nextPositionValue)+(colors.size()+1));
+					count((nextPositionValue-currentPositionValue)+(colors.size()));
 				}
 				this.updatePositon(nextPosition);
 			}
+			
+			
+			
 		}
 
 		void updatePositon(char nextPosition){
@@ -51,7 +55,9 @@ public class Solution_1_Day_02 {
 		}
 
 		void count(int steps){
-			this.distanceCounter+=steps; 
+			
+			this.distanceCounter+=steps;
+			
 		}
 
 		public int getDistanceCounter() {
@@ -73,13 +79,12 @@ public class Solution_1_Day_02 {
 		char[] charWaypoint = {};
 		for (int y = 0; y < waypoints.size(); y++) {
 			String line = waypoints.get(y);
-			ep.p(line);
 			charWaypoint = line.toCharArray();
         }
 		
-		Robot r = new Robot(charWaypoint[0]);
+		Robot r = new Robot('r');
 
-		for (int i = 1; i < charWaypoint.length; i++) {
+		for (int i = 0; i < charWaypoint.length; i++) {
 			r.move(charWaypoint[i]);
 		}
 		

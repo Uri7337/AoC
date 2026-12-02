@@ -1,81 +1,98 @@
 package Day_02;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import shared.EasyPrint;
 import shared.ReadFile;
 
 public class Solution_2_Day_02 {
 	EasyPrint ep = new EasyPrint();
-	
-	ArrayList<String> file;
 
-	long res = 0;
+	class Robot{
+		char currentPosition;
+		int currentPositionValue;
+		int distanceCounter = 0; 
+		HashMap<Character, Integer> colors = new HashMap<>();
 
-	public long isInvalidID(long id){
-		int max = 0;
-		ArrayList<String> subArr = new ArrayList<>();
-		String idS = String.valueOf(id);
-		//ep.p(idS);
-		
-		for(int i = 1 ; i<(idS.length()/2)+1 ; i++){
-			String part = idS.substring(0, i);
-			if(idS.length()%part.length() == 0){
-				max = part.length();
-				subArr = new ArrayList<>();
-				do {
-					String sub = idS.substring(max, max+part.length());
-					//ep.p("sub: "+sub +" "+ subCounter);
-					subArr.add(sub);
-					max+=part.length();
-				} while (max<idS.length()-(part.length()-1));
-				//ep.p("part: "+ part +" max: "+ max);
-				//ep.p("before: "+subArr);
-				
-				for (int j = 0; j < subArr.size(); j++) {
-					if(part.equals(subArr.get(j))){
-						subArr.remove(j);
-						j=-1;
-					}
-				}
-				//ep.p("after: "+subArr+" "+ subArr.isEmpty());
-				if (subArr.isEmpty()) return id;
-			}
+		Robot(char currentPosition){
+			//red (r) -> orange (o) -> yellow (y) -> green (g) -> blue (b)-> and violet (v)
+			// Add keys and values (color, value)
+			colors.put('r', 1); //red
+			colors.put('o', 2); //orange
+			colors.put('y', 3); //yellow
+			colors.put('g', 4); //green
+			colors.put('b', 5); //blue
+			colors.put('v', 6); //violet
+			
+			this.currentPosition=currentPosition;
+			this.currentPositionValue=colors.get(currentPosition);
+
 		}
-		
-		return 0;
+
+		void move(char nextPosition){
+			
+			int nextPositionValue = colors.get(nextPosition);
+			
+			if(currentPositionValue == nextPositionValue){
+				count(colors.size());
+			}else{
+				if(currentPositionValue<nextPositionValue){
+					count((nextPositionValue-currentPositionValue));
+				}else{
+					count((nextPositionValue-currentPositionValue)+(colors.size()));
+				}
+				this.updatePositon(nextPosition);
+			}
+			
+			
+			
+		}
+
+		void updatePositon(char nextPosition){
+			this.currentPosition = nextPosition;
+			this.currentPositionValue=colors.get(this.currentPosition);
+		}
+
+		void count(int steps){
+			
+			this.distanceCounter+=steps;
+			
+		}
+
+		public int getDistanceCounter() {
+			return this.distanceCounter;
+		}
+
 	}
 
 	public Object getSolution(String filepath) {
+
+		ArrayList<String> waypoints;
+
+		ArrayList<Character> waypoint = new ArrayList<>();
 		
 		ReadFile rf = new ReadFile();
-		file = new ArrayList<String>();
-		file = rf.getInput(filepath);
+		waypoints = new ArrayList<String>();
+		waypoints = rf.getInput(filepath);
 
-		res = 0;
-
-		for (int y = 0; y < file.size(); y++) {
-			String line = file.get(y);
-			
-			String[] ranges = line.split(",");
-			
-			for (String string : ranges) {
-				String[] singleRanges = string.split("-");
-				String rangeSFrom = singleRanges[0];
-				String rangeSTo = singleRanges[1];
-				long rangeFrom = Long.parseLong(rangeSFrom);
-				long rangeTo = Long.parseLong(rangeSTo);
-				rangeTo++;
-				
-
-				for (long bi = rangeFrom; bi<rangeTo; bi++) {
-					res += isInvalidID(bi);
-				}
-			}
+		char[] charWaypoint = {};
+		for (int y = 0; y < waypoints.size(); y++) {
+			String line = waypoints.get(y);
+			charWaypoint = line.toCharArray();
         }
-		//35950619148
 		
-        return res;
+		Robot r = new Robot('r');
+
+		for (int i = 0; i < charWaypoint.length; i++) {
+			r.move(charWaypoint[i]);
+		}
+		
+		
+
+        return r.getDistanceCounter();
     }
+
+	
 	
 }
