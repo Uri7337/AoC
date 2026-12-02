@@ -20,7 +20,7 @@ public class Day_01 {
         boolean tests = true;
         boolean prod = true;
         boolean part1 = true;
-        boolean part2 = false;
+        boolean part2 = true;
 
         
         ep.p("==Start==");
@@ -69,7 +69,7 @@ public class Day_01 {
             ep.p("Solution **");
              if(tests){
                 ep.np("Tests: " + sol2_test);
-                if(Long.parseLong(sol2_test) == 6L){ep.p("| OK: True");}else{ep.p(" | OK: False");}
+                if(Long.parseLong(sol2_test) == 193050L){ep.p("| OK: True");}else{ep.p(" | OK: False");}
              }
             if(prod){
                 ep.p("Answer: " + sol2);
