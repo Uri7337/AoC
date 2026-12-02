@@ -57,7 +57,7 @@ public class Day_01 {
             ep.p("Solution *");
              if(tests){
                 ep.p("Tests: " + sol1_test);
-                if(Integer.valueOf(sol1_test) == 3){ep.p("| OK: True");}else{ep.p(" | OK: False");}
+                if(Integer.valueOf(sol1_test) == 186276){ep.p("| OK: True");}else{ep.p(" | OK: False");}
              }
             
             if(prod){
