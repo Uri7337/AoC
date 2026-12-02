@@ -57,7 +57,7 @@ public class Day_02 {
             ep.p("Solution *");
              if(tests){
                 ep.p("Tests: " + sol1_test);
-                if(Long.parseLong(sol1_test) == 11L){ep.p("| OK: True");}else{ep.p(" | OK: False");}
+                if(Long.parseLong(sol1_test) == 30L){ep.p("| OK: True");}else{ep.p(" | OK: False");}
              }
             
             if(prod){

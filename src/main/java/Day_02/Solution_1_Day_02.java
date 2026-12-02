@@ -31,12 +31,27 @@ public class Solution_1_Day_02 {
 		}
 
 		void move(char nextPosition){
+			int nextPositionValue = colors.get(nextPosition);
 			
-			count();
+			if(currentPositionValue == nextPositionValue){
+				count(colors.size()+1);
+			}else{
+				if(currentPositionValue<nextPositionValue){
+					count((nextPositionValue-currentPositionValue));
+				}else{
+					count((currentPositionValue-nextPositionValue)+(colors.size()+1));
+				}
+				this.updatePositon(nextPosition);
+			}
 		}
 
-		void count(){
-			this.distanceCounter++; 
+		void updatePositon(char nextPosition){
+			this.currentPosition = nextPosition;
+			this.currentPositionValue=colors.get(this.currentPosition);
+		}
+
+		void count(int steps){
+			this.distanceCounter+=steps; 
 		}
 
 		public int getDistanceCounter() {
