@@ -20,7 +20,7 @@ public class Solution_1_Day_03 {
 		}
 
 		void print(){
-			ep.p("x:"+this.x+" y:"+this.y);
+			ep.p("id:"+ this.id +" x:"+this.x+" y:"+this.y);
 		}
 
 	}
@@ -47,7 +47,7 @@ public class Solution_1_Day_03 {
 
 		double id =0;
 		for (int y = 0; y < line.size(); y++) {
-			ep.p(line.get(y));
+			//ep.p(line.get(y));
 			char[] lineParts = line.get(y).toCharArray();
 			for (int x = 0; x < lineParts.length; x++) {
 				if(lineParts[x] == '#'){
@@ -69,29 +69,28 @@ public class Solution_1_Day_03 {
 					for (int i = x+1; i < lineParts.length; i++) {
 						if(lineParts[i]=='#'){
 							Tree two = getTree(trees, i, y);
-							//check jestli to neni out of bounds
-							ep.p(one.id);
-							ep.p(two.id);
-							//ep.p(three.id);
-							//ep.p(four.id);
-							if(!((i-x)>lines.size())){
-								
-								if(lines.get(i-x)[i]=='#' && lines.get(i-x)[x]=='#'){
-									Tree three = getTree(trees, x, i-x);
-									Tree four = getTree(trees, i, i-x); 
-									
-									if(one.id!=three.id && two.id!=four.id){
-										ep.p("squares");
-										squares++;
+							//one.print();
+							//two.print();
+							int squareVal = (two.x-one.x)+one.y;
+							if(!(squareVal>lines.size())){
+								if(getTree(trees, one.x, squareVal)!=null && getTree(trees, two.x, squareVal)!=null){
+									Tree three = getTree(trees, one.x, squareVal);
+									Tree four = getTree(trees, two.x, squareVal); 
+									if(three!= null && four!= null){
+										if(one.id!=three.id && two.id!=four.id){
+											//ep.p("squares");
+											squares++;
 
+										}
 									}
+									
 									
 								}
 							}
 							
 						}
 					}
-					ep.p("----------");
+					//ep.p("----------");
 				}
 				
 			}
