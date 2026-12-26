@@ -34,6 +34,45 @@ public class Solution_2_Day_03 {
 		return null;
 	}
 
+	class Square {
+		Tree one;
+		Tree two;
+		Tree three;
+		Tree four;
+		long[] ids = new long[4];
+		boolean isSquare = false;
+
+        public Square(Tree one, Tree two) {
+			this.one = one;
+			this.two = two;
+        }
+
+        private void setIds() {
+            ids[0] = one.id;
+			ids[1] = two.id;
+			ids[2] = three.id;
+			ids[3] = four.id;
+        }
+		
+        public long[] getIds() {
+			setIds();
+            return ids;
+        }
+
+		void findSquare(){
+			if(one.x > two.x){
+				//right direction
+				//going right
+				
+			}else{
+				//left direction
+				//going left
+			}
+
+		}
+		
+	}
+
 	public Object getSolution(String filepath) {
 
 		ArrayList<String> line;
@@ -43,7 +82,7 @@ public class Solution_2_Day_03 {
 		line = rf.getInput(filepath);
 
 		ArrayList<Tree> trees = new ArrayList<>();
-		ArrayList<char[]> lines = new ArrayList<>();
+		ArrayList<Square> squares = new ArrayList<>();
 
 		long id = 0;
 		for (int y = 0; y < line.size(); y++) {
@@ -56,13 +95,17 @@ public class Solution_2_Day_03 {
 				}
 
 			}
-			lines.add(lineParts);
+			
 		}
 
-		int squares = 0;
-		//Tree one = getTree(trees, 2, 0);
+		
+		//
 		for (int i = 0; i < trees.size(); i++) {
-			
+			Tree one = trees.get(i);
+			for (int j = i+1; j < trees.size()-1; j++) {
+				Tree two = trees.get(j);
+				Square s = new Square();	
+			}
 		}
 
 
