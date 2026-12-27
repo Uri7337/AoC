@@ -42,9 +42,10 @@ public class Solution_2_Day_03 {
 		long[] ids = new long[4];
 		boolean isSquare = false;
 
-        public Square(Tree one, Tree two) {
+        public Square(Tree one, Tree two, ArrayList<Tree> trees) {
 			this.one = one;
 			this.two = two;
+			isSquare = this.findSquare(trees);
         }
 
         private void setIds() {
@@ -59,16 +60,19 @@ public class Solution_2_Day_03 {
             return ids;
         }
 
-		void findSquare(){
-			if(one.x > two.x){
+		boolean findSquare(ArrayList<Tree> trees){
+			if(one.x < two.x){
 				//right direction
 				//going right
+				int s = two.x-one.x;
+				
 				
 			}else{
 				//left direction
 				//going left
-			}
 
+			}
+			return false;
 		}
 		
 	}
@@ -104,7 +108,7 @@ public class Solution_2_Day_03 {
 			Tree one = trees.get(i);
 			for (int j = i+1; j < trees.size()-1; j++) {
 				Tree two = trees.get(j);
-				Square s = new Square();	
+				Square s = new Square(one,two,trees);	
 			}
 		}
 
