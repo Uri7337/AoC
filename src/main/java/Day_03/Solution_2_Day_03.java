@@ -107,6 +107,13 @@ public class Solution_2_Day_03 {
 			return three != null && four != null;
 		}
 
+		void printSquare(){
+			for (int i = 0; i < ids.length; i++) {
+				ep.np(ids[i]+" ");
+			}
+			ep.p("");
+		}
+
 	}
 
 	int countSquares(ArrayList<Square> squares) {
@@ -135,9 +142,9 @@ public class Solution_2_Day_03 {
 		}
 	}
 
-	void removeDupliciteSquares(ArrayList<Square> squares){
+	void debugg(ArrayList<Square> squares){
 		for (int i = 0; i < squares.size(); i++) {
-			ep.p(squares.get(i));
+			squares.get(i).printSquare();
 		}
 	}
 
@@ -185,3 +192,21 @@ public class Solution_2_Day_03 {
 	}
 
 }
+
+
+/*
+			#.###
+			.##.#
+			##.##
+			.#.#.
+			.##.#
+
+			#..#..#
+			.......
+			.......
+			#..#..#
+			.......
+			.......
+			#..#..#
+
+*/
